@@ -1,138 +1,259 @@
+'use strict';
+
 document.addEventListener('DOMContentLoaded', () => {
-  /*1. МОБИЛЬНОЕ МЕНЮ И ВЫПАДАЮЩИЙ СПИСОК*/
-  const burgerBtn = document.getElementById('burgerBtn');
-  const mainNav = document.getElementById('mainNav');
-  const dropdownItem = document.querySelector('.nav__item--dropdown');
-  const dropdownToggle = document.querySelector('.nav__dropdown-toggle');
+  initMenu();
+  initSlider();
+  initReviews();
+  initFaq();
+  initForm();
+});
 
-  // Открытие / закрытие бургер-меню
-  burgerBtn.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('is-open');
-    burgerBtn.classList.toggle('is-active', isOpen);
-    burgerBtn.setAttribute('aria-expanded', isOpen);
-  });
+/* ===================== 1. Меню ===================== */
+function initMenu() {
+  const burger = document.getElementById('burgerBtn');
+  const nav = document.getElementById('mainNav');
+  if (!burger || !nav) return;
 
-  // Раскрытие подменю на мобильных устройствах по клику
-  dropdownToggle.addEventListener('click', () => {
-    if (window.innerWidth < 1024) {
-      const isExpanded = dropdownItem.classList.toggle('is-open');
-      dropdownToggle.setAttribute('aria-expanded', isExpanded);
-    }
-  });
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  const dropItems = nav.querySelectorAll('.nav__item--drop');
 
-  // Закрытие мобильного меню при переходе по якорной ссылке
-  mainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('is-open');
-      burgerBtn.classList.remove('is-active');
-      burgerBtn.setAttribute('aria-expanded', 'false');
+  function setMenu(open) {
+    nav.classList.toggle('nav--open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+
+  function closeDropdowns() {
+    dropItems.forEach(item => {
+      item.classList.remove('nav__item--open');
+      item.querySelector('.nav__toggle').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('nav--open')));
+
+  dropItems.forEach(item => {
+    const toggle = item.querySelector('.nav__toggle');
+    toggle.addEventListener('click', () => {
+      const willOpen = !item.classList.contains('nav__item--open');
+      if (!desktop.matches) closeDropdowns();
+      item.classList.toggle('nav__item--open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
     });
   });
 
-  /*2. ИНТЕРАКТИВНЫЙ СЛАЙДЕР*/
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => { setMenu(false); closeDropdowns(); });
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { setMenu(false); closeDropdowns(); }
+  });
+
+  desktop.addEventListener('change', () => { setMenu(false); closeDropdowns(); });
+}
+
+/* ===================== 2. Слайдер кейсов ===================== */
+function initSlider() {
+  const root = document.getElementById('casesSlider');
   const track = document.getElementById('sliderTrack');
-  const slides = Array.from(track.children);
+  const dotsBox = document.getElementById('sliderDots');
   const prevBtn = document.getElementById('prevSlide');
   const nextBtn = document.getElementById('nextSlide');
-  const dotsContainer = document.getElementById('sliderDots');
+  if (!root || !track || !dotsBox || !prevBtn || !nextBtn) return;
 
-  let currentIndex = 0;
+  const slides = Array.from(track.children);
+  let index = 0;
 
-  function getVisibleSlides() {
-    return window.innerWidth >= 768 ? 2 : 1;
-  }
-
-  function getMaxIndex() {
-    return Math.max(0, slides.length - getVisibleSlides());
-  }
+  const perView = () => parseInt(getComputedStyle(root).getPropertyValue('--per'), 10) || 1;
+  const maxIndex = () => Math.max(0, slides.length - perView());
 
   function renderDots() {
-    dotsContainer.innerHTML = '';
-    const count = getMaxIndex() + 1;
-    for (let i = 0; i < count; i++) {
+    dotsBox.innerHTML = '';
+    for (let i = 0; i <= maxIndex(); i++) {
       const dot = document.createElement('button');
-      dot.className = 'slider-dot' + (i === currentIndex ? ' is-active' : '');
-      dot.setAttribute('aria-label', `Слайд ${i + 1}`);
-      dot.addEventListener('click', () => goToSlide(i));
-      dotsContainer.appendChild(dot);
+      dot.type = 'button';
+      dot.className = 'slider__dot';
+      dot.setAttribute('aria-label', `Перейти к слайду ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsBox.appendChild(dot);
     }
   }
 
-  function updateSlider() {
-    const slideWidth = slides[0].getBoundingClientRect().width;
-    const gap = 20;
-    track.style.transform = `translateX(-${currentIndex * (slideWidth + gap)}px)`;
-
-    const dots = dotsContainer.querySelectorAll('.slider-dot');
-    dots.forEach((dot, idx) => {
-      dot.classList.toggle('is-active', idx === currentIndex);
+  function update() {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const step = slides[0].getBoundingClientRect().width + gap;
+    track.style.transform = `translateX(${-index * step}px)`;
+    dotsBox.querySelectorAll('.slider__dot').forEach((d, i) => {
+      d.classList.toggle('slider__dot--active', i === index);
     });
   }
 
-  function goToSlide(index) {
-    const maxIndex = getMaxIndex();
-    if (index < 0) {
-      currentIndex = maxIndex;
-    } else if (index > maxIndex) {
-      currentIndex = 0;
-    } else {
-      currentIndex = index;
-    }
-    updateSlider();
+  function goTo(i) {
+    const max = maxIndex();
+    index = i < 0 ? max : i > max ? 0 : i;   // по кругу
+    update();
   }
 
-  prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
-  nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+  prevBtn.addEventListener('click', () => goTo(index - 1));
+  nextBtn.addEventListener('click', () => goTo(index + 1));
 
+  // Свайп на телефонах
+  const viewport = root.querySelector('.slider__viewport');
+  let startX = 0, startY = 0, tracking = false;
+  viewport.addEventListener('touchstart', e => {
+    startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true;
+  }, { passive: true });
+  viewport.addEventListener('touchend', e => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) goTo(index + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // Пересчёт при изменении размера окна
+  let resizeTimer;
   window.addEventListener('resize', () => {
-    if (currentIndex > getMaxIndex()) {
-      currentIndex = getMaxIndex();
-    }
-    renderDots();
-    updateSlider();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      index = Math.min(index, maxIndex());
+      renderDots();
+      update();
+    }, 100);
   });
 
   renderDots();
-  updateSlider();
+  update();
+}
 
-  /*3. АСИНХРОННАЯ ОТПРАВКА ФОРМЫ (AJAX / FETCH)*/
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
+/* ===================== 3. Отзывы ===================== */
+function initReviews() {
+  const reviews = Array.from(document.querySelectorAll('.review'));
+  const nav = document.getElementById('reviewsNav');
+  const prev = document.getElementById('prevReview');
+  const next = document.getElementById('nextReview');
+  const cur = document.getElementById('reviewCurrent');
+  const total = document.getElementById('reviewTotal');
+  if (!reviews.length || !nav) return;
+
+  const pad = n => String(n).padStart(2, '0');
+  let i = 0;
+
+  function show(n) {
+    i = (n + reviews.length) % reviews.length;
+    reviews.forEach((r, k) => r.classList.toggle('review--active', k === i));
+    cur.textContent = pad(i + 1);
+  }
+
+  total.textContent = pad(reviews.length);
+  nav.hidden = reviews.length < 2;           // стрелки нужны только если отзывов больше одного
+  const card = document.getElementById('reviews-widget');
+  if (card) card.classList.toggle('reviews__card--single', reviews.length < 2);
+  prev.addEventListener('click', () => show(i - 1));
+  next.addEventListener('click', () => show(i + 1));
+  show(0);
+}
+
+/* ===================== 4. FAQ-аккордеон ===================== */
+function initFaq() {
+  const list = document.getElementById('faqList');
+  if (!list) return;
+
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('.faq__q button');
+    if (!btn) return;
+    const item = btn.closest('.faq__item');
+    const willOpen = !item.classList.contains('faq__item--open');
+
+    list.querySelectorAll('.faq__item--open').forEach(it => {
+      it.classList.remove('faq__item--open');
+      it.querySelector('.faq__q button').setAttribute('aria-expanded', 'false');
+    });
+    if (willOpen) {
+      item.classList.add('faq__item--open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+}
+
+/* ===================== 5. Форма (fetch, без перезагрузки) ===================== */
+function initForm() {
+  const form = document.getElementById('contactForm');
+  const statusBox = document.getElementById('formStatus');   // не `status`!
   const submitBtn = document.getElementById('submitBtn');
+  if (!form || !statusBox || !submitBtn) return;
 
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  const endpoint = form.dataset.endpoint || form.action;
 
-    const endpoint = contactForm.dataset.endpoint;
-    const formData = new FormData(contactForm);
+  const rules = {
+    name: el => el.value.trim().length >= 2 || 'Введите имя (минимум 2 символа)',
+    email: el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()) || 'Введите корректный e-mail',
+    phone: el => el.value.trim() === '' || /^[+\d][\d\s()\-]{5,}$/.test(el.value.trim()) || 'Введите корректный номер телефона',
+    consent: el => el.checked || 'Необходимо согласие на обработку данных'
+  };
+
+  function showError(name, message) {
+    const field = form.elements[name];
+    const out = form.querySelector(`[data-error-for="${name}"]`);
+    if (out) out.textContent = message || '';
+    field.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function validateField(name) {
+    const res = rules[name](form.elements[name]);
+    showError(name, res === true ? '' : res);
+    return res === true;
+  }
+
+  function validateAll() {
+    // не используем every(), чтобы показать ошибки во всех полях сразу
+    return Object.keys(rules).map(validateField).every(Boolean);
+  }
+
+  Object.keys(rules).forEach(name => {
+    form.elements[name].addEventListener('input', () => {
+      if (form.elements[name].getAttribute('aria-invalid') === 'true') validateField(name);
+    });
+    form.elements[name].addEventListener('change', () => validateField(name));
+  });
+
+  function setStatus(text, type) {
+    statusBox.textContent = text;
+    statusBox.className = 'form__status' + (type ? ` form__status--${type}` : '');
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();                      // страница не перезагружается
+    setStatus('', '');
+    if (!validateAll()) return;
 
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Отправка...';
-    formStatus.className = 'form__status';
-    formStatus.textContent = '';
+    const label = submitBtn.textContent;
+    submitBtn.textContent = 'Отправка…';
 
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
       });
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
-        formStatus.textContent = 'Спасибо! Ваша заявка успешно отправлена.';
-        formStatus.classList.add('is-success');
-        contactForm.reset();
+        setStatus('Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.', 'ok');
+        form.reset();
+        Object.keys(rules).forEach(n => showError(n, ''));
       } else {
-        throw new Error('Ошибка сервера при отправке формы');
+        const msg = data.errors && data.errors.map(x => x.message).join(', ');
+        throw new Error(msg || `HTTP ${response.status}`);
       }
-    } catch (error) {
-      formStatus.textContent = 'Не удалось отправить заявку. Проверьте URL сервиса форм или подключение к сети.';
-      formStatus.classList.add('is-error');
+    } catch (err) {
+      console.error('Ошибка отправки формы:', err);
+      setStatus('Не удалось отправить заявку. Проверьте подключение к сети и попробуйте ещё раз.', 'err');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Отправить заявку';
+      submitBtn.textContent = label;
     }
   });
-});
+}
