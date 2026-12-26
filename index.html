@@ -1,181 +1,556 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тестовая версия страницы проекта</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Поддержка сайтов на Drupal: сопровождение и поддержка сайтов на CMS Drupal любых версий и запущенности.">
+  <meta name="theme-color" content="#05060b">
+  <title>Поддержка сайтов на Drupal — Drupal-coder</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!--тут шапка страницы-->
-    <header class="header">
-        <div class="container header__inner">
-            <a href="#" class="logo">DEV<span>CORE</span></a>
 
-            <button class="hamburger" id="hamburgerBtn" aria-label="Открыть меню" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+<!-- ============ ШАПКА С ФОНОВЫМ ВИДЕО ============ -->
+<header class="header" id="top">
+  <video class="header__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="assets/img/video.mp4" type="video/mp4">
+  </video>
+  <div class="header__overlay"></div>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="logo" aria-label="Drupal-coder — на главную">
+        <img src="assets/img/drupal-coder.svg" alt="Drupal-coder" class="logo__img" width="193" height="28">
+      </a>
+
+      <button class="burger" id="burgerBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="mainNav" aria-label="Главное меню">
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#top" class="nav__link nav__link--active">Поддержка Drupal</a></li>
+
+          <li class="nav__item nav__item--drop">
+            <button type="button" class="nav__link nav__toggle" aria-expanded="false" aria-haspopup="true">
+              Администрирование<span class="nav__caret" aria-hidden="true"></span>
             </button>
+            <ul class="dropdown">
+              <li><a href="#services" class="dropdown__link">Миграция</a></li>
+              <li><a href="#services" class="dropdown__link">Бэкапы</a></li>
+              <li><a href="#services" class="dropdown__link">Аудит безопасности</a></li>
+              <li><a href="#services" class="dropdown__link">Оптимизация скорости</a></li>
+              <li><a href="#services" class="dropdown__link">Переезд на HTTPS</a></li>
+            </ul>
+          </li>
 
-            <!--навигация по меню, для телефона и пк-->
-            <nav class="nav" idid="mainNav">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#about" class="nav__link">О компании</a></li>
-                    <!--выпадающее меню-->>
-                    <li class="nav__item nav__item--dropdown">
-                        <button class="nav__link nav__dropdown-toogle" type="button" aria-expanded="false">
-                            Услуги<span class="arrow">▾</span>
-                        </button>
-                        <ul class="dropdown">
-                            <li><a href="#services" class="dropdown__link">Веб-разработка</a></li>
-                            <li><a href="#services" class="dropdown__link">UI/UX Дизайн</a></li>
-                            <li><a href="#services" class="dropdown__link">Мобильные приложения</a></li>
-                            <li><a href="#services" class="dropdown__link">Техническая поддержка</a></li>
-                        </ul>
-                    </li>
+          <li class="nav__item"><a href="#services" class="nav__link">Продвижение</a></li>
+          <li class="nav__item"><a href="#tariffs" class="nav__link">Реклама</a></li>
 
-                    <li class="nav__item"><a href="#portfolio" class="nav__link">Кейсы</a></li>
-                    <li class="nav__item"><a href="#contact" class="nav__link nav__link--cta">Связаться с нами</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-    <!--главный экран, с видео и всем остальным-->>
-    <section class="hero">
-        <video class="hero__video" autoplay muted loop playsinline poster="poster.jpg">
-            <source src="video.mp4" type="video/mp4">
-            Ваш браузер не поддерживает встроенные видео.
-        </video>
-        <div class="hero__overlay"></div>
+          <li class="nav__item nav__item--drop">
+            <button type="button" class="nav__link nav__toggle" aria-expanded="false" aria-haspopup="true">
+              О нас<span class="nav__caret" aria-hidden="true"></span>
+            </button>
+            <ul class="dropdown">
+              <li><a href="#team" class="dropdown__link">Команда</a></li>
+              <li><a href="#expertise" class="dropdown__link">DrupalGive</a></li>
+              <li><a href="#cases" class="dropdown__link">Блог</a></li>
+              <li><a href="#faq" class="dropdown__link">Курсы Drupal</a></li>
+            </ul>
+          </li>
 
-        <div class="container hero__content">
-            <h1 class="hero__title">Создаём быстрые и адаптивные веб-сервисы</h1>
-            <p class="hero__subtitle">Проектируем интерфейсы по принципу mobile-first, пишем чистый код и запускаем проекты в срок.</p>
-            <a href="#contact" class="btn btn--primary">Обсудить проект</a>
-        </div>
-    </section>
-    <!--блок приемуществ-->
-    <section class="section" id="about">
-        <div class="container">
-            <h2 class="section__title">Почему выбирают нас</h2>
-            <div class="grid-cards">
-                <article class="card">
-                    <div class="card__num">01</div>
-                    <h3 class="card__title">Mobile-First подход</h3>
-                    <p class="card__text">Идеальное отображение на смартфонах, планшетах и широкоформатных мониторах.</p>
-                </article>
-                <article class="card">
-                    <div class="card__num">02</div>
-                    <h3 class="card__title">Высокая скорость</h3>
-                    <p class="card__text">Оптимизированная загрузка скриптов, шрифтов и медиафайлов без лишних библиотек.</p>
-                </article>
-                <article class="card">
-                    <div class="card__num">03</div>
-                    <h3 class="card__title">Чистая архитектура</h3>
-                    <p class="card__text">Семантическая вёрстка по БЭМ и модульный JavaScript для лёгкого масштабирования.</p>
-                </article>
+          <li class="nav__item"><a href="#cases" class="nav__link">Проекты</a></li>
+          <li class="nav__item"><a href="#contact" class="nav__link">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container hero">
+    <div class="hero__content">
+      <h1 class="hero__title">Поддержка сайтов на Drupal</h1>
+      <p class="hero__text">Сопровождение и поддержка сайтов<br>на CMS Drupal любых версий и запущенности</p>
+      <a href="#tariffs" class="btn btn--outline-light">Тарифы</a>
+    </div>
+
+    <ul class="stats">
+      <li class="stats__item">
+        <div class="stats__value">#1 <img src="assets/img/cup.png" alt="" class="stats__cup" width="30" height="30"></div>
+        <div class="stats__label">Drupal-разработчик в России по версии Рейтинга Рунета</div>
+      </li>
+      <li class="stats__item">
+        <div class="stats__value">3+</div>
+        <div class="stats__label">средний опыт специалистов более 3 лет</div>
+      </li>
+      <li class="stats__item">
+        <div class="stats__value">14</div>
+        <div class="stats__label">лет опыта в сфере Drupal</div>
+      </li>
+      <li class="stats__item">
+        <div class="stats__value">50+</div>
+        <div class="stats__label">модулей и тем в формате DrupalGive</div>
+      </li>
+      <li class="stats__item">
+        <div class="stats__value">90&nbsp;000+</div>
+        <div class="stats__label">часов поддержки сайтов на Drupal</div>
+      </li>
+      <li class="stats__item">
+        <div class="stats__value">300+</div>
+        <div class="stats__label">проектов на поддержке</div>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ КОМПЕТЕНЦИИ ============ -->
+<section class="section" id="services">
+  <div class="container">
+    <h2 class="section__title section__title--left">13 лет совершенствуем компетенции в Друпал поддержке!</h2>
+    <p class="section__lead">Разрабатываем и оптимизируем модули, расширяем функциональность сайтов, обновляем дизайн</p>
+
+    <ul class="competency-grid">
+      <li class="competency">
+        <img src="assets/img/competency-1.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Добавление информации на сайт, создание новых разделов</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-2.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Разработка и оптимизация модулей сайта</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-3.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Интеграция с CRM, 1С, платежными системами, любыми веб-сервисами</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-4.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Любые доработки функционала и дизайна</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-5.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Аудит и мониторинг безопасности Drupal сайтов</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-6.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Миграция, импорт контента и апгрейд Drupal</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-7.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Оптимизация и ускорение Drupal-сайтов</p>
+      </li>
+      <li class="competency">
+        <img src="assets/img/competency-8.svg" alt="" class="competency__icon" width="72" height="72" loading="lazy">
+        <p class="competency__text">Веб-маркетинг, консультации и работы по SEO</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ПОДДЕРЖКА: 8 КАРТОЧЕК ============ -->
+<section class="support" id="support">
+  <div class="container">
+    <h2 class="section__title">Поддержка<br>от Drupal-coder</h2>
+
+    <ul class="support-grid">
+      <li class="support-card">
+        <span class="support-card__num">01.</span>
+        <h3 class="support-card__title">Постановка задачи по Email</h3>
+        <p class="support-card__text">Удобная и привычная модель постановки задач, при которой задачи фиксируются и никогда не теряются.</p>
+        <img src="assets/img/support1.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">02.</span>
+        <h3 class="support-card__title">Система Helpdesk – отчетность, прозрачность</h3>
+        <p class="support-card__text">Возможность посмотреть все заявки в работе и отработанные часы в личном кабинете через браузер.</p>
+        <img src="assets/img/support2.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">03.</span>
+        <h3 class="support-card__title">Расширенная техническая поддержка</h3>
+        <p class="support-card__text">Возможность организации расширенной техподдержки с 6:00 до 22:00 без выходных.</p>
+        <img src="assets/img/support3.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">04.</span>
+        <h3 class="support-card__title">Персональный менеджер проекта</h3>
+        <p class="support-card__text">Ваш менеджер проекта всегда в курсе текущего состояния проекта и в любой момент готов ответить на любые вопросы.</p>
+        <img src="assets/img/support4.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">05.</span>
+        <h3 class="support-card__title">Удобные способы оплаты</h3>
+        <p class="support-card__text">Безналичный расчет по договору или электронные деньги: WebMoney, Яндекс.Деньги, Paypal.</p>
+        <img src="assets/img/support5.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">06.</span>
+        <h3 class="support-card__title">Работаем с SLA и NDA</h3>
+        <p class="support-card__text">Работа в рамках соглашений о конфиденциальности и об уровне качества работ.</p>
+        <img src="assets/img/support6.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">07.</span>
+        <h3 class="support-card__title">Штатные специалисты</h3>
+        <p class="support-card__text">Надежные штатные специалисты, никаких фрилансеров.</p>
+        <img src="assets/img/support7.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+      <li class="support-card">
+        <span class="support-card__num">08.</span>
+        <h3 class="support-card__title">Удобные каналы связи</h3>
+        <p class="support-card__text">Консультации по телефону, скайпу, в месенджерах.</p>
+        <img src="assets/img/support8.svg" alt="" class="support-card__icon" loading="lazy">
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ЭКСПЕРТИЗА ============ -->
+<section class="expertise" id="expertise">
+  <div class="container expertise__inner">
+    <div class="expertise__media">
+      <img src="assets/img/laptop.png" alt="Панель мониторинга проектов Drupal-coder" class="expertise__img" width="1134" height="1094" loading="lazy">
+    </div>
+    <div class="expertise__content">
+      <h2 class="expertise__title">Экспертиза в Drupal, опыт 14 лет!</h2>
+      <ul class="expertise__list">
+        <li>Только системный подход – контроль версий, резервирование и тестирование!</li>
+        <li>Только Drupal сайты, не берем на поддержку сайты на других CMS!</li>
+        <li>Участвуем в разработке ядра Drupal и модулей на Drupal.org, разрабатываем <a href="https://www.drupal.org" target="_blank" rel="noopener">свои модули Drupal</a></li>
+        <li>Поддерживаем сайты на Drupal 5, 6, 7 и 8</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТАРИФЫ ============ -->
+<section class="section tariffs" id="tariffs">
+  <div class="container">
+    <h2 class="section__title">Тарифы</h2>
+
+    <div class="tariff-grid">
+      <article class="tariff">
+        <h3 class="tariff__name">Стартовый</h3>
+        <ul class="tariff__list">
+          <li>Консультации и работы по SEO</li>
+          <li>Услуги дизайнера</li>
+          <li>Неиспользованные оплаченные часы переносятся на следующий месяц</li>
+          <li>Предоплата от 6&nbsp;000 рублей в месяц</li>
+        </ul>
+        <a href="#contact" class="btn btn--outline">Свяжитесь с нами!</a>
+      </article>
+
+      <article class="tariff tariff--featured">
+        <h3 class="tariff__name">Бизнес</h3>
+        <ul class="tariff__list">
+          <li>Консультации и работы по SEO</li>
+          <li>Услуги дизайнера</li>
+          <li>Высокое время реакции - до 2 рабочих дней</li>
+          <li>Неиспользованные оплаченные часы не переносятся</li>
+          <li>Предоплата от 30&nbsp;000 рублей в месяц</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary">Свяжитесь с нами!</a>
+      </article>
+
+      <article class="tariff">
+        <h3 class="tariff__name">VIP</h3>
+        <ul class="tariff__list">
+          <li>Консультации и работы по SEO</li>
+          <li>Услуги дизайнера</li>
+          <li>Максимальное время реакции - в день обращения</li>
+          <li>Неиспользованные оплаченные часы не переносятся</li>
+          <li>Предоплата от 270&nbsp;000 рублей в месяц</li>
+        </ul>
+        <a href="#contact" class="btn btn--outline">Свяжитесь с нами!</a>
+      </article>
+    </div>
+
+    <p class="tariffs__note">Вам не подходят наши тарифы? Оставьте заявку и мы предложим вам индивидуальные условия!</p>
+    <a href="#contact" class="tariffs__link">Получить индивидуальный тариф</a>
+  </div>
+</section>
+
+<!-- ============ СКОРОСТЬ ============ -->
+<section class="section speed">
+  <div class="container">
+    <h2 class="section__title section__title--left">Наши профессиональные разработчики выполняют быстро любые задачи</h2>
+    <ul class="speed-grid">
+      <li class="speed-card">
+        <img src="assets/img/competency-20.svg" alt="" class="speed-card__icon" width="72" height="72" loading="lazy">
+        <div class="speed-card__value">от 1ч</div>
+        <p class="speed-card__text">Настройка события GA в интернет-магазине</p>
+      </li>
+      <li class="speed-card">
+        <img src="assets/img/competency-21.svg" alt="" class="speed-card__icon" width="72" height="72" loading="lazy">
+        <div class="speed-card__value">от 20ч</div>
+        <p class="speed-card__text">Разработка мобильной версии сайта</p>
+      </li>
+      <li class="speed-card">
+        <img src="assets/img/competency-22.svg" alt="" class="speed-card__icon" width="72" height="72" loading="lazy">
+        <div class="speed-card__value">от 8ч</div>
+        <p class="speed-card__text">Интеграция модуля оплаты</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ КОМАНДА ============ -->
+<section class="section team" id="team">
+  <div class="container">
+    <h2 class="section__title">Команда</h2>
+    <ul class="team-grid">
+      <li class="team-card">
+        <img src="assets/img/IMG_2472_0.jpg" alt="Сергей Синица" class="team-card__photo" width="280" height="280" loading="lazy">
+        <h3 class="team-card__name">Сергей Синица</h3>
+        <p class="team-card__role">Руководитель отдела веб-разработки, канд. техн. наук, заместитель директора</p>
+      </li>
+      <li class="team-card">
+        <img src="assets/img/IMG_2539_0.jpg" alt="Роман Агабеков" class="team-card__photo" width="280" height="280" loading="lazy">
+        <h3 class="team-card__name">Роман Агабеков</h3>
+        <p class="team-card__role">Руководитель отдела DevOPS, директор</p>
+      </li>
+      <li class="team-card">
+        <img src="assets/img/IMG_2474_1.jpg" alt="Алексей Синица" class="team-card__photo" width="280" height="280" loading="lazy">
+        <h3 class="team-card__name">Алексей Синица</h3>
+        <p class="team-card__role">Руководитель отдела поддержки сайтов</p>
+      </li>
+      <li class="team-card">
+        <img src="assets/img/IMG_2522_0.jpg" alt="Дарья Бочкарёва" class="team-card__photo" width="280" height="280" loading="lazy">
+        <h3 class="team-card__name">Дарья Бочкарёва</h3>
+        <p class="team-card__role">Руководитель отдела продвижения, контекстной рекламы и контент-поддержки сайтов</p>
+      </li>
+      <li class="team-card">
+        <img src="assets/img/IMG_9971_16.jpg" alt="Ирина Торкунова" class="team-card__photo" width="280" height="280" loading="lazy">
+        <h3 class="team-card__name">Ирина Торкунова</h3>
+        <p class="team-card__role">Менеджер по работе с клиентами</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ КЕЙСЫ: СЛАЙДЕР ============ -->
+<section class="section cases" id="cases">
+  <div class="container">
+    <h2 class="section__title">Последние кейсы</h2>
+
+    <div class="slider" id="casesSlider" role="region" aria-roledescription="карусель" aria-label="Последние кейсы">
+      <div class="slider__viewport">
+        <div class="slider__track" id="sliderTrack">
+          <article class="slide">
+            <img src="assets/img/case-1.svg" alt="" class="slide__img" width="640" height="400" loading="lazy">
+            <div class="slide__body">
+              <h3 class="slide__title">Настройка кэширования данных. Апгрейд сервера. Ускорение работы сайта в 30 раз!</h3>
+              <time class="slide__date" datetime="2020-05-04">04.05.2020</time>
+              <p class="slide__text">Влияние скорости загрузки страниц сайта на отказы и конверсии. Кейс ускорения…</p>
             </div>
-        </div>
-    </section>
-    <!--слайдер-->
-    <section class="section section--alt" id="portfolio">
-        <div class="container">
-            <div class="slider-header">
-                <h2 class="section__title">Реализованные проекты</h2>
-                <div class="slider-controls">
-                    <button class="slider-btn" id="prevSlide" aria-label="Предыдущий слайд">←</button>
-                    <button class="slider-btn" id="nextSlide" aria-label="Следующий слайд">→</button>
-                </div>
+          </article>
+          <article class="slide">
+            <img src="assets/img/case-2.svg" alt="" class="slide__img" width="640" height="400" loading="lazy">
+            <div class="slide__body">
+              <h3 class="slide__title">Использование отчетов Ecommerce в Яндекс.Метрике</h3>
+              <p class="slide__text">Настройка электронной коммерции и анализ поведения покупателей интернет-магазина.</p>
             </div>
-
-            <div class="slider" id="projectSlider">
-                <div class="slider__track" id="sliderTrack">
-                    <!-- Слайд 1 -->
-                    <div class="slide">
-                        <div class="slide__badge">E-Commerce</div>
-                        <h3 class="slide__title">Маркетплейс электроники TechStore</h3>
-                        <p class="slide__desc">Разработка адаптивного каталога с мгновенной фильтрацией товаров и корзиной.</p>
-                    </div>
-                    <!-- Слайд 2 -->
-                    <div class="slide">
-                        <div class="slide__badge">FinTech</div>
-                        <h3 class="slide__title">Личный кабинет инвестора FinPulse</h3>
-                        <p class="slide__desc">Интерактивные графики доходности, тёмная тема и повышенная безопасность.</p>
-                    </div>
-                    <!-- Слайд 3 -->
-                    <div class="slide">
-                        <div class="slide__badge">EdTech</div>
-                        <h3 class="slide__title">Образовательная платформа CodeLab</h3>
-                        <p class="slide__desc">Система интерактивных тренажёров и трекинга прогресса студентов.</p>
-                    </div>
-                    <!-- Слайд 4 -->
-                    <div class="slide">
-                        <div class="slide__badge">SaaS</div>
-                        <h3 class="slide__title">CRM-система для логистики TrackFlow</h3>
-                        <p class="slide__desc">Отслеживание грузов в реальном времени и автоматическая генерация накладных.</p>
-                    </div>
-                </div>
+          </article>
+          <article class="slide">
+            <img src="assets/img/case-3.svg" alt="" class="slide__img" width="640" height="400" loading="lazy">
+            <div class="slide__body">
+              <h3 class="slide__title">Повышение конверсии страницы с формой заявки с применением АБ-тестирования</h3>
+              <time class="slide__date" datetime="2020-01-24">24.01.2020</time>
             </div>
-            <div class="slider-dots" id="sliderDots"></div>
+          </article>
+          <article class="slide">
+            <img src="assets/img/case-4.svg" alt="" class="slide__img" width="640" height="400" loading="lazy">
+            <div class="slide__body">
+              <h3 class="slide__title">Drupal 7: ускорение времени генерации страниц интернет-магазина на 32%</h3>
+              <time class="slide__date" datetime="2019-09-23">23.09.2019</time>
+            </div>
+          </article>
+          <article class="slide">
+            <img src="assets/img/case-5.svg" alt="" class="slide__img" width="640" height="400" loading="lazy">
+            <div class="slide__body">
+              <h3 class="slide__title">Обмен товарами и заказами интернет-магазинов на Drupal 7 с 1С: Предприятие, МойСклад, Класс365</h3>
+              <time class="slide__date" datetime="2019-08-22">22.08.2019</time>
+              <p class="slide__text">Опубликован релиз модуля…</p>
+            </div>
+          </article>
         </div>
-    </section>
-    <!--форма обратной связи-->
-    <section class="section" id="contact">
-        <div class="container container--narrow">
-            <h2 class="section__title">Оставить заявку</h2>
-            <p class="section__desc">Заполните форму, и мы свяжемся с вами в течение рабочего дня.</p>
-            <!--ждёмс эндпоинт,одно из 3-->
-            <form class="form" id="contactForm" data-endpoint="эндпоинт">
-                <div class="form__group">
-                    <label for="userName" class="form__label">Ваше имя *</label>
-                    <input type="text" id="userName" name="name" class="form__input" placeholder="Иван Иванов" required>
-                </div>
+      </div>
 
-                <div class="form__group">
-                    <label for="userEmail" class="form__label">Email *</label>
-                    <input type="email" id="userEmail" name="email" class="form__input" placeholder="name@example.com" required>
-                </div>
+      <div class="slider__controls">
+        <button type="button" class="slider__arrow" id="prevSlide" aria-label="Предыдущий кейс">&#8592;</button>
+        <div class="slider__dots" id="sliderDots"></div>
+        <button type="button" class="slider__arrow" id="nextSlide" aria-label="Следующий кейс">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <div class="form__group">
-                    <label for="userPhone" class="form__label">Телефон</label>
-                    <input type="tel" id="userPhone" name="phone" class="form__input" placeholder="+7 (999) 000-00-00">
-                </div>
+<!-- ============ ОТЗЫВЫ ============ -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <h2 class="section__title">Отзывы</h2>
 
-                <div class="form__group">
-                    <label for="userMessage" class="form__label">Задача</label>
-                    <textarea id="userMessage" name="message" rows="4" class="form__input" placeholder="Кратко опишите ваш проект..."></textarea>
-                </div>
+    <div class="reviews__card" id="reviews-widget">
+      <div class="reviews__slides">
+        <!-- Чтобы добавить отзыв, скопируйте блок <article class="review"> целиком -->
+        <article class="review">
+          <img src="assets/img/logo_0.png" alt="CIEL Parfum" class="review__logo" loading="lazy">
+          <p class="review__text">Долгие поиски единственного и неповторимого мастера на многострадальный сайт www.cielparfum.com, который был собран крайне некомпетентным программистом и раз в месяц стабильно грозил погибнуть, привели меня на сайт и, в итоге, к ребятам из Drupal-coder. И вот уже почти полгода как не проходит и дня, чтобы я не поудивлялась и не порадовалась своему везению! Починили все, что не работало — от поиска до отображения меню. Провели редизайн — не отходя от желаемого, но со своими существенными и качественными дополнениями. Осуществили ряд проектов — конкурсы, тесты и тд. А уж о мелких починок и доработок — не счесть! И главное — все качественно и быстро (не взирая на не самый «быстрый» тариф). Есть вопросы — замечательный Алексей всегда подскажет, поддержит, отремонтирует и/или просто сделает с нуля. Есть задумка для реализации — замечательный Сергей обсудит и предложит идеальный вариант. Есть проблема — замечательные Надежда и Роман починят, поправят, сделают! Ребята доказали, что эта CMS — мощная и грамотная система управления. Надеюсь, что наше сотрудничество затянется надолго! Спасибо!!!</p>
+          <p class="review__author">С уважением, Наталья Сушкова, руководитель Отдела веб-проектов Группы компаний «Си Эль парфюм» <a href="http://www.cielparfum.com/" target="_blank" rel="noopener">http://www.cielparfum.com/</a></p>
+        </article>
+      </div>
 
-                <label class="form__checkbox">
-                    <input type="checkbox" name="consent" required>
-                    <span>Согласен на обработку персональных данных</span>
-                </label>
+      <div class="reviews__nav" id="reviewsNav">
+        <button type="button" class="reviews__arrow" id="prevReview" aria-label="Предыдущий отзыв">&#8249;</button>
+        <div class="reviews__counter" aria-live="polite"><span id="reviewCurrent">01</span> / <span id="reviewTotal">01</span></div>
+        <button type="button" class="reviews__arrow" id="nextReview" aria-label="Следующий отзыв">&#8250;</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-                <button type="submit" class="btn btn--primary btn--full" id="submitBtn">Отправить заявку</button>
+<!-- ============ КЛИЕНТЫ ============ -->
+<section class="section clients" id="clients">
+  <div class="container">
+    <h2 class="section__title">С нами работают</h2>
+    <p class="section__lead section__lead--center">Десятки компаний доверяют нам самое ценное, что у них есть в интернете – свои сайты. Мы делаем всё, чтобы наше сотрудничество было долгим.</p>
+    <ul class="clients-grid">
+      <li class="client"><img src="assets/img/cableman_ru.png" alt="Кабельщик" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/farbors_ru.jpg" alt="Фарборс" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/logo_2.png" alt="Серебро" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/logo_0.png" alt="CIEL Parfum" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/logo.png" alt="Клиент" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/logo-estee.png" alt="Estee" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/lpcma_rus_v4.jpg" alt="Клиент" class="client__logo" loading="lazy"></li>
+      <li class="client"><img src="assets/img/nashagazeta_ch.png" alt="Наша Газета" class="client__logo" loading="lazy"></li>
+    </ul>
+  </div>
+</section>
 
-                <!--блок уведомления об отправке-->
-                <div class="form__status" id="formStatus" role="alert" aria-live="polite"></div>
-            </form>
-        </div>
-    </section>
-    <!--подвал-->
-    <footer class="footer">
-        <div class="container footer__inner">
-            <p>© 2026 DEVCORE Studio. Учебный проект по Web-разработке.</p>
-            <a href="#" class="footer__top">Наверх ↑</a>
-        </div>
-    </footer>
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <h2 class="section__title">FAQ</h2>
+    <div class="faq__list" id="faqList">
+      <div class="faq__item faq__item--open">
+        <h3 class="faq__q"><button type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1"><span class="faq__num">1.</span>Кто непосредственно занимается поддержкой?</button></h3>
+        <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>Сайты поддерживают штатные сотрудники ООО «Инитлаб», г. Краснодар, прошедшие специальное обучение и имеющие опыт работы с Друпал от 4 до 15 лет: 8 web-разработчиков, 2 специалиста по SEO, 4 системных администратора.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span class="faq__num">2.</span>Как организована работа поддержки?</button></h3>
+        <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>Задачи ставятся по email или через личный кабинет Helpdesk. Менеджер проекта согласует с вами оценку и передаёт заявку специалисту, а все отработанные часы видны в отчётах.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span class="faq__num">3.</span>Что происходит, когда отработаны все предоплаченные часы за месяц?</button></h3>
+        <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>Мы сообщим вам об этом. Дальнейшие работы выполняются после согласования дополнительной оплаты часов.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span class="faq__num">4.</span>Что происходит, когда не отработаны все предоплаченные часы за месяц?</button></h3>
+        <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>На тарифе «Стартовый» неиспользованные часы переносятся на следующий месяц, на тарифах «Бизнес» и VIP — не переносятся.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="faq__num">5.</span>Как происходит оценка и согласование планируемого времени на выполнение заявок?</button></h3>
+        <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>Специалист оценивает задачу в часах и присылает оценку вам. Работа начинается только после вашего согласия.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span class="faq__num">6.</span>Сколько программистов выделяется на проект?</button></h3>
+        <div class="faq__a" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>Столько, сколько нужно для ваших задач. При необходимости к проекту подключаются несколько специалистов, а работу координирует персональный менеджер.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span class="faq__num">7.</span>Как подать заявку на внесение изменений на сайте?</button></h3>
+        <div class="faq__a" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>Отправьте описание задачи на email поддержки или создайте заявку в личном кабинете Helpdesk.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span class="faq__num">8.</span>Как подать заявку на добавление пользователя, изменение настроек веб-сервера и других задач по администрированию?</button></h3>
+        <div class="faq__a" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Так же, как и обычную заявку: письмом на email или через Helpdesk. Опишите, что именно нужно изменить.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span class="faq__num">9.</span>В течение какого времени начинается работа по заявке?</button></h3>
+        <div class="faq__a" id="faq-a9" role="region" aria-labelledby="faq-q9"><p>Это зависит от тарифа: на тарифе «Бизнес» — до 2 рабочих дней, на VIP — в день обращения.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10"><span class="faq__num">10.</span>В какое время работает поддержка?</button></h3>
+        <div class="faq__a" id="faq-a10" role="region" aria-labelledby="faq-q10"><p>Расширенная техническая поддержка доступна с 6:00 до 22:00 без выходных.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a11" id="faq-q11"><span class="faq__num">11.</span>Подходят ли услуги поддержки, если необходимо произвести обновление ядра Drupal или модулей?</button></h3>
+        <div class="faq__a" id="faq-a11" role="region" aria-labelledby="faq-q11"><p>Да, обновление ядра и модулей входит в задачи поддержки и оценивается в часах, как любая другая заявка.</p></div>
+      </div>
+      <div class="faq__item">
+        <h3 class="faq__q"><button type="button" aria-expanded="false" aria-controls="faq-a12" id="faq-q12"><span class="faq__num">12.</span>Можно ли пообщаться со специалистом голосом или в мессенджере?</button></h3>
+        <div class="faq__a" id="faq-a12" role="region" aria-labelledby="faq-q12"><p>Да, консультации проводятся по телефону, скайпу и в мессенджерах.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script src="script.js"></script><footer class="footer">
-        <div class="container footer__inner">
-            <p>© 2026 DEVCORE Studio. Учебный проект по Web-разработке.</p>
-            <a href="#" class="footer__top">Наверх ↑</a>
-        </div>
-    </footer>
-    <!--скрипт js-->>
-    <script src="script.js"></script>
+<!-- ============ ФОРМА ЗАЯВКИ ============ -->
+<section class="contact" id="contact">
+  <div class="container contact__inner">
+    <div class="contact__info">
+      <h2 class="contact__title">Оставить заявку на поддержку сайта</h2>
+      <p class="contact__text">Срочно нужна поддержка сайта? Ваша команда не успевает справиться самостоятельно или предыдущий подрядчик не справился с работой? Тогда вам точно к нам! Просто оставьте заявку и наш менеджер с вами свяжется!</p>
+      <ul class="contact__links">
+        <li><a href="tel:88002222673" class="contact__phone">8 800 222-26-73</a></li>
+        <li><a href="mailto:info@drupal-coder.ru" class="contact__mail">info@drupal-coder.ru</a></li>
+      </ul>
+    </div>
+
+    <form class="form" id="contactForm" action="https://formspree.io/f/mgayryww" method="POST" data-endpoint="https://formspree.io/f/mgayryww" novalidate>
+      <input type="hidden" name="_subject" value="Заявка на поддержку сайта (учебный проект)">
+      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="form__field">
+        <label class="visually-hidden" for="fName">Ваше имя</label>
+        <input type="text" id="fName" name="name" class="form__input" placeholder="Ваше имя" autocomplete="name" required>
+        <span class="form__error" data-error-for="name"></span>
+      </div>
+      <div class="form__field">
+        <label class="visually-hidden" for="fPhone">Телефон</label>
+        <input type="tel" id="fPhone" name="phone" class="form__input" placeholder="Телефон" autocomplete="tel">
+        <span class="form__error" data-error-for="phone"></span>
+      </div>
+      <div class="form__field">
+        <label class="visually-hidden" for="fEmail">E-mail</label>
+        <input type="email" id="fEmail" name="email" class="form__input" placeholder="E-mail" autocomplete="email" required>
+        <span class="form__error" data-error-for="email"></span>
+      </div>
+      <div class="form__field">
+        <label class="visually-hidden" for="fMessage">Ваш комментарий</label>
+        <textarea id="fMessage" name="message" class="form__input form__input--area" placeholder="Ваш комментарий" rows="5"></textarea>
+      </div>
+
+      <div class="form__field">
+        <label class="form__check">
+          <input type="checkbox" name="consent" value="yes" required>
+          <span>Отправляя заявку, я даю согласие на <a href="#contact">обработку своих персональных данных</a>.</span>
+        </label>
+        <span class="form__error" data-error-for="consent"></span>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block" id="submitBtn">Свяжитесь с нами</button>
+      <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ ПОДВАЛ ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__info">
+      <p>Проект ООО «Инитлаб», Краснодар, Россия.</p>
+      <p class="footer__copy">© 2026 Drupal-coder. Учебный проект по веб-разработке.</p>
+    </div>
+    <a href="#top" class="footer__top">Наверх &#8593;</a>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
 </body>
 </html>
