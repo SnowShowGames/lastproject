@@ -16,17 +16,35 @@ function initMenu() {
 
   const desktop = window.matchMedia('(min-width: 1024px)');
   const dropItems = nav.querySelectorAll('.nav__item--drop');
+  const $ = window.jQuery;
+  const $nav = $ ? $(nav) : null;
 
   function setMenu(open) {
-    nav.classList.toggle('nav--open', open);
+    if (open) {
+      nav.classList.add('nav--open');
+      if ($nav && !desktop.matches) $nav.hide().slideDown(300);
+    } else {
+      if ($nav && !desktop.matches && nav.classList.contains('nav--open')) {
+        $nav.slideUp(300, () => {
+          nav.classList.remove('nav--open');
+          nav.style.display = '';
+        });
+      } else {
+        nav.classList.remove('nav--open');
+      }
+    }
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   }
 
-  function closeDropdowns() {
+  function closeDropdowns(animate) {
     dropItems.forEach(item => {
+      const wasOpen = item.classList.contains('nav__item--open');
       item.classList.remove('nav__item--open');
       item.querySelector('.nav__toggle').setAttribute('aria-expanded', 'false');
+      if (animate && wasOpen && $ && !desktop.matches) {
+        $(item.querySelector('.dropdown')).stop(true, true).slideUp(200);
+      }
     });
   }
 
@@ -34,25 +52,29 @@ function initMenu() {
 
   dropItems.forEach(item => {
     const toggle = item.querySelector('.nav__toggle');
+    const dropdown = item.querySelector('.dropdown');
     toggle.addEventListener('click', () => {
       const willOpen = !item.classList.contains('nav__item--open');
-      if (!desktop.matches) closeDropdowns();
+      if (!desktop.matches) closeDropdowns(true);
       item.classList.toggle('nav__item--open', willOpen);
       toggle.setAttribute('aria-expanded', String(willOpen));
+      if (!desktop.matches && $ && dropdown) {
+        if (willOpen) $(dropdown).hide().slideDown(200);
+        else $(dropdown).stop(true, true).slideUp(200);
+      }
     });
   });
 
   nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => { setMenu(false); closeDropdowns(); });
+    link.addEventListener('click', () => { setMenu(false); closeDropdowns(false); });
   });
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { setMenu(false); closeDropdowns(); }
+    if (e.key === 'Escape') { setMenu(false); closeDropdowns(false); }
   });
 
-  desktop.addEventListener('change', () => { setMenu(false); closeDropdowns(); });
+  desktop.addEventListener('change', () => { setMenu(false); closeDropdowns(false); });
 }
-
 /* ===================== 2. Слайдер кейсов ===================== */
 function initSlider() {
   const root = document.getElementById('casesSlider');

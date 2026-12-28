@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/lastproject/">
   <meta name="description" content="Поддержка сайтов на Drupal: сопровождение и поддержка сайтов на CMS Drupal любых версий и запущенности.">
   <meta name="theme-color" content="#05060b">
   <title>Поддержка сайтов на Drupal — Drupal-coder</title>
@@ -241,7 +242,7 @@
           <li>Неиспользованные оплаченные часы переносятся на следующий месяц</li>
           <li>Предоплата от 6&nbsp;000 рублей в месяц</li>
         </ul>
-        <a href="#contact" class="btn btn--outline">Свяжитесь с нами!</a>
+        <a href="#contact" class="btn btn--outline" data-open-contact>Свяжитесь с нами!</a>
       </article>
 
       <article class="tariff tariff--featured">
@@ -253,7 +254,7 @@
           <li>Неиспользованные оплаченные часы не переносятся</li>
           <li>Предоплата от 30&nbsp;000 рублей в месяц</li>
         </ul>
-        <a href="#contact" class="btn btn--primary">Свяжитесь с нами!</a>
+        <a href="#contact" class="btn btn--primary" data-open-contact>Свяжитесь с нами!</a>
       </article>
 
       <article class="tariff">
@@ -265,7 +266,7 @@
           <li>Неиспользованные оплаченные часы не переносятся</li>
           <li>Предоплата от 270&nbsp;000 рублей в месяц</li>
         </ul>
-        <a href="#contact" class="btn btn--outline">Свяжитесь с нами!</a>
+        <a href="#contact" class="btn btn--outline" data-open-contact>Свяжитесь с нами!</a>
       </article>
     </div>
 
@@ -551,6 +552,10 @@
   </div>
 </footer>
 
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<link rel="stylesheet" href="advanced/dist/assets/style.css">
+<div id="app"></div>
+<script type="module" src="advanced/dist/assets/app.js"></script>
 <script src="script.js" defer></script>
 </body>
 </html>
